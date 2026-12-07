@@ -20,8 +20,8 @@ eleventyExcludeFromCollections: true
         {%- for image in d.images %}
           <image:image>
             <image:loc>{{ image | r2url(settings.metadata.site_url) }}</image:loc>
-            <image:title>{{ d.title }}{% if image.caption %} — {{ image.caption }}{% endif %} by Low Design Office</image:title>
-            <image:caption>{{ d.title }}{% if image.caption %} — {{ image.caption }}{% endif %}. Architecture by Low Design Office{% if d.location %}, {{ d.location }}{% endif %}.</image:caption>
+            <image:title>{{ image | imageAlt(d.title, d.location) }}</image:title>
+            <image:caption>{{ image | imageAlt(d.title, d.location) }}</image:caption>
           </image:image>
         {%- endfor %}
       </url>

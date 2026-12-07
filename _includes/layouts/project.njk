@@ -1370,7 +1370,7 @@ section: project
         {% set params = {
           "src": image.src,
           "r2record": image,
-          "alt": image.caption or (title + " — Low Design Office"),
+          "alt": image | imageAlt(title, location),
           "loadingType": "lazy",
           "viewportSizes": "(min-width: 1140px) 22vw, (min-width: 540px) 45vw, 85vw",
           "outputWidths": [
@@ -1388,7 +1388,7 @@ section: project
           <div class="photo-thumb" data-caption="{{ image.caption or '' }}" data-fullsrc="{% if not (image.src | endsWith('.gif')) %}{% getImageSrc { src: image.src, r2record: image, width: settings.config.image_width_md, quality: settings.config.image_quality_mediumsrc } %}{% endif %}" data-ispng="{{ 'true' if image.src | endsWith('.png') else '' }}">
             {% if image.src | endsWith('.gif') and not image.r2 %}
               <picture>
-                <img src="/{{ image.src }}" alt="{{ image.caption or (title + ' — Low Design Office') }}" loading="lazy" decoding="async" class="hover-fade">
+                <img src="/{{ image.src }}" alt="{{ image | imageAlt(title, location) }}" loading="lazy" decoding="async" class="hover-fade">
               </picture>
             {% else %}
               {% generateImage params %}
@@ -1430,7 +1430,7 @@ section: project
         {% set params = {
           "src": drawing.src,
           "r2record": drawing,
-          "alt": drawing.caption or (title + " drawing — Low Design Office"),
+          "alt": drawing | imageAlt(title, location, "drawing"),
           "loadingType": "lazy",
           "viewportSizes": "(min-width: 1140px) 22vw, (min-width: 540px) 45vw, 85vw",
           "outputWidths": [
@@ -1447,7 +1447,7 @@ section: project
           <div class="drawing-thumb" data-caption="{{ drawing.caption or '' }}" data-fullsrc="{% if not (drawing.src | endsWith('.gif')) %}{% getImageSrc { src: drawing.src, r2record: drawing, width: settings.config.image_width_md, quality: settings.config.image_quality_mediumsrc } %}{% endif %}" data-ispng="{{ 'true' if drawing.src | endsWith('.png') else '' }}">
             {% if drawing.src | endsWith('.gif') and not drawing.r2 %}
               <picture>
-                <img src="/{{ drawing.src }}" alt="{{ drawing.caption or (title + ' drawing — Low Design Office') }}" loading="lazy" decoding="async" class="hover-fade">
+                <img src="/{{ drawing.src }}" alt="{{ drawing | imageAlt(title, location, 'drawing') }}" loading="lazy" decoding="async" class="hover-fade">
               </picture>
             {% else %}
               {% generateImage params %}
