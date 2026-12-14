@@ -102,6 +102,8 @@
       {% set projectImages = (projectImages.push(image), projectImages) %}
     {% endif %}
   {% endfor %}
+  {# Google's image metadata wants the creator spelled out, not just an @id reference #}
+  {% set imageCreator = { "@type": "Organization", "@id": siteUrl + "/#organization", "name": "Low Design Office", "url": siteUrl + "/" } %}
   {% set imageObjects = [] %}
   {% for image in projectImages %}
     {% set imageObjects = (imageObjects.push({
@@ -109,7 +111,8 @@
       "contentUrl": image | r2url(siteUrl),
       "caption": imageCaption,
       "creditText": "Low Design Office",
-      "creator": orgRef
+      "creator": imageCreator,
+      "copyrightNotice": "© Low Design Office"
     }), imageObjects) %}
   {% endfor %}
 
