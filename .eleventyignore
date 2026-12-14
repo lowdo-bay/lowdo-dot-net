@@ -1,2 +1,10 @@
 README.md
 .github/
+
+# Internal notes: keep them off the public site
+CLAUDE.md
+Local Development Workflow.md
+docs/
+audits/
+mockups/
+.claude/
