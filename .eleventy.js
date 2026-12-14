@@ -74,6 +74,33 @@ export default function(eleventyConfig) {
     if (record.r2) return r2PublicUrl(record.src);
     return (base ? String(base).replace(/\/$/, "") : "") + "/" + record.src;
   });
+  // Alt text for gallery photos and drawings. Uploaded captions are often file names
+  // ("00 Side view", "IMG_2041"), so: drop a leading sequence number, ignore camera-style
+  // names, and always say whose building it is. A real caption that already names the
+  // project is used as written.
+  //   {{ image | imageAlt(title, location) }}              -> "Wolf Creek Ranch, Burnet, TX: Side view — Low Design Office"
+  //   {{ drawing | imageAlt(title, location, "drawing") }} -> "Wolf Creek Ranch drawing: Site plan — Low Design Office"
+  eleventyConfig.addFilter("imageAlt", function(image, title, location, kind) {
+    const name = String(title || "").trim();
+    let place = String(location || "").replace(/,\s*USA$/i, "").trim();
+    if (["various", "open source"].includes(place.toLowerCase())) place = "";
+    const raw = String((image && image.caption) || "").replace(/\s+/g, " ").trim();
+    const cameraName = /^(img|dsc|dscn|dji|pxl|image|photo|screenshot|scan)[\s_-]*\d/i.test(raw) || /^[\d\s_.-]*$/.test(raw);
+    let detail = cameraName ? "" : raw
+      .replace(/^\d+[\s_.-]+/, "")         // leading sequence number: "01 Wide view"
+      .replace(/^drawing\s+/i, "")         // "drawing Site plan"
+      .replace(/([A-Za-z])\d{1,2}$/, "$1") // trailing duplicate counter: "View2"
+      .trim();
+    let alt;
+    if (detail && name && detail.toLowerCase().includes(name.toLowerCase())) {
+      alt = detail;
+    } else {
+      const subject = kind === "drawing" ? name + " drawing" : [name, place].filter(Boolean).join(", ");
+      alt = subject + (detail ? ": " + detail : "") + " — Low Design Office";
+    }
+    return alt.replace(/"/g, "'");
+  });
+
   // Remove empty values (null, undefined, "", [], {}) from structured data before output,
   // so JSON-LD never carries blank fields. Used by components/jsonld.njk.
   eleventyConfig.addFilter("jsonLdClean", function clean(value) {
