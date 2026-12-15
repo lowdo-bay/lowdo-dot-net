@@ -40,11 +40,13 @@ function imageDims(record) {
 
 // Public URL slug for a project: the folder name without its YYMMDD_ job-code prefix.
 // Folders keep their dated names (201230_wolf-creek-ranch); only the URL drops the date
-// (/project/wolf-creek-ranch/). redirects.njk sends the old dated URLs to the new ones.
+// (/project/wolf-creek-ranch/). Spaces in a folder name become hyphens, so
+// "220113_Ghana Pavilion" is served at /project/Ghana-Pavilion/.
+// redirects.njk sends the old dated (and old space) URLs to the new ones.
 // If two folders ever reduce to the same slug, Eleventy stops the build with a
 // duplicate-permalink error, so a clash cannot go live unnoticed.
 function projectUrlSlug(fileSlug) {
-  return String(fileSlug).replace(/^\d{6}_/, '');
+  return String(fileSlug).replace(/^\d{6}_/, '').trim().replace(/\s+/g, '-');
 }
 
 // Search-result title and description for a project page, built from the entry's own
